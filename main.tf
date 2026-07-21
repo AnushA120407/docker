@@ -36,12 +36,12 @@ resource "aws_security_group" "allow_docker" {
     cidr_blocks      =  ["${chomp(data.http.my_public_ip.response_body)}/32"]
   }
 
-#   ingress {
-#     from_port        = 80
-#     to_port          = 80
-#     protocol         = "tcp"
-#     cidr_blocks      =  ["0.0.0.0/0"]
-#   }
+  ingress {
+    from_port        = 80
+    to_port          = 80
+    protocol         = "tcp"
+    cidr_blocks      =  ["0.0.0.0/0"]
+  }
 
 #   ingress {
 #     from_port        = 8080
